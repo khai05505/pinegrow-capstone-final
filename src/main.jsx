@@ -11,7 +11,6 @@ setInterval(() => {
   const allElements = document.querySelectorAll('*');
   allElements.forEach(el => {
     if (el.textContent && el.textContent.trim() === 'Edit with Base44') {
-      // Hapus elemen pembungkusnya (biasanya div atau a)
       const target = el.closest('div') || el.closest('a') || el;
       if (target.id !== 'root' && target.tagName !== 'BODY') {
         target.remove();
