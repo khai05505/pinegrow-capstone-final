@@ -1,39 +1,24 @@
-**Welcome to your Base44 project** 
+# PineGrow - Integrated Supply Chain Information System
 
-**About**
+## Project Overview
+PineGrow is an integrated collaborative web application designed to modernize the supply chain and procurement governance at Barkath Pineapple Farm, Kedah, Malaysia. This system addresses the lack of quality standardization and traceability by implementing a digital Quality Gate and QR-based tracking.
 
-View and Edit  your app on [Base44.com](http://Base44.com) 
+## Key Features
+- **Digital Quality Gate:** Automated validation of harvest quality based on Brix (≥ 12°) and Weight (1.8–2.5 kg) parameters.
+- **Traceability:** Dynamic QR code generation for every approved harvest batch, enabling backward traceability from the buyer back to the origin plot.
+- **Transparent Pricing:** A read-only Buyer Portal that displays verified batches with fixed, transparent pricing.
 
-This project contains everything you need to run your app locally.
+## Technology Stack
+- **Frontend:** React.js (Vite)
+- **Styling:** Tailwind CSS
+- **Backend & Database:** Cloud BaaS (PostgreSQL) via Vercel Proxy
+- **Deployment:** Vercel
 
-**Edit the code in your local development environment**
+## Installation & Local Development
+1. Clone this repository.
+2. Run `npm install` to install dependencies.
+3. Configure the environment variables in a `.env.local` file.
+4. Run `npm run dev` to start the development server.
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
-
-**Prerequisites:** 
-
-1. Clone the repository using the project's Git URL 
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
-
-```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
-
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
-```
-
-Run the app: `npm run dev`
-
-**Publish your changes**
-
-Open [Base44.com](http://Base44.com) and click on Publish.
-
-**Docs & Support**
-
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
-
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+---
+*Developed as a Capstone Design Project for the Bachelor of Information Systems Program, Telkom University.*
