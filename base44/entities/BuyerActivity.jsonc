@@ -1,0 +1,80 @@
+{
+  "name": "BuyerActivity",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Buyer who performed the action"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "batch_view",
+        "farm_view",
+        "tour_launch"
+      ],
+      "description": "batch_view = scanned/viewed a batch, farm_view = opened farm details, tour_launch = launched a virtual tour"
+    },
+    "batch_code": {
+      "type": "string",
+      "description": "Batch code viewed by the buyer"
+    },
+    "farm_id": {
+      "type": "string",
+      "description": "Reference to the Farm"
+    },
+    "farm_name": {
+      "type": "string",
+      "description": "Farm name at time of the action"
+    },
+    "farm_location": {
+      "type": "string",
+      "description": "Farm address at time of the action"
+    }
+  },
+  "required": [
+    "user_id",
+    "event_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

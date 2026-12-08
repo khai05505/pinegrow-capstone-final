@@ -1,0 +1,43 @@
+{
+  "name": "OrderReview",
+  "type": "object",
+  "properties": {
+    "purchase_id": {
+      "type": "string",
+      "description": "Reference to Purchase"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "farm_id": {
+      "type": "string"
+    },
+    "reviewer_id": {
+      "type": "string"
+    },
+    "reviewer_name": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "description": "1-5 star rating"
+    },
+    "review_text": {
+      "type": "string"
+    },
+    "quality_rating": {
+      "type": "number"
+    },
+    "delivery_rating": {
+      "type": "number"
+    },
+    "communication_rating": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "purchase_id",
+    "reviewer_id",
+    "rating"
+  ]
+}

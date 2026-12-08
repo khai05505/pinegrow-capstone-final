@@ -1,0 +1,58 @@
+{
+  "name": "Purchase",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "description": "Reference to planting batch"
+    },
+    "farm_id": {
+      "type": "string",
+      "description": "Reference to farm"
+    },
+    "buyer_id": {
+      "type": "string",
+      "description": "Reference to buyer user"
+    },
+    "farmer_id": {
+      "type": "string",
+      "description": "Reference to farmer user"
+    },
+    "quantity_kg": {
+      "type": "number",
+      "description": "Quantity purchased in kg"
+    },
+    "price_per_kg": {
+      "type": "number",
+      "description": "Price per kg at time of purchase"
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total purchase amount"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "shipped",
+        "delivered",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "delivery_address": {
+      "type": "string",
+      "description": "Delivery address"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "batch_id",
+    "buyer_id",
+    "quantity_kg",
+    "total_amount"
+  ]
+}

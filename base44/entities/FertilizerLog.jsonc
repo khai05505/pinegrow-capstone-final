@@ -1,0 +1,66 @@
+{
+  "name": "FertilizerLog",
+  "type": "object",
+  "properties": {
+    "farm_id": {
+      "type": "string",
+      "description": "Reference to the farm"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Reference to the batch (optional)"
+    },
+    "date_applied": {
+      "type": "string",
+      "format": "date",
+      "description": "Date fertilizer was applied"
+    },
+    "fertilizer_type": {
+      "type": "string",
+      "enum": [
+        "NPK",
+        "Urea",
+        "Organic_Compost",
+        "DAP",
+        "Potassium_Chloride",
+        "Lime",
+        "Boron",
+        "Custom"
+      ],
+      "description": "Type of fertilizer"
+    },
+    "nitrogen_pct": {
+      "type": "number",
+      "description": "Nitrogen percentage (N)"
+    },
+    "phosphorus_pct": {
+      "type": "number",
+      "description": "Phosphorus percentage (P)"
+    },
+    "potassium_pct": {
+      "type": "number",
+      "description": "Potassium percentage (K)"
+    },
+    "area_hectares": {
+      "type": "number",
+      "description": "Area covered in hectares"
+    },
+    "amount_kg": {
+      "type": "number",
+      "description": "Amount applied in kg"
+    },
+    "cost_per_kg": {
+      "type": "number",
+      "description": "Cost per kg"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Application notes"
+    }
+  },
+  "required": [
+    "farm_id",
+    "date_applied",
+    "fertilizer_type"
+  ]
+}

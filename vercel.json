@@ -1,0 +1,8 @@
+{
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "https://pinegrow.base44.app"
+        }
+    ]
+}

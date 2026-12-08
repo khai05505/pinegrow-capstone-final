@@ -1,0 +1,131 @@
+{
+  "name": "Farm",
+  "type": "object",
+  "properties": {
+    "farmer_id": {
+      "type": "string",
+      "description": "Reference to the farmer (user id)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Farm name, e.g. Barkath Pineapple"
+    },
+    "address": {
+      "type": "string",
+      "description": "Full farm address"
+    },
+    "location": {
+      "type": "string",
+      "description": "Farm location/address (kept in sync with address)"
+    },
+    "area_ha": {
+      "type": "number",
+      "description": "Land area in hectares"
+    },
+    "size_hectares": {
+      "type": "number",
+      "description": "Land area in hectares (legacy field)"
+    },
+    "farming_method": {
+      "type": "string",
+      "description": "Cultivation method, e.g. Organic"
+    },
+    "description": {
+      "type": "string",
+      "description": "Farm description"
+    },
+    "banner_image_url": {
+      "type": "string",
+      "description": "Farm banner image URL"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image URL (kept in sync with banner)"
+    },
+    "virtual_tour_data": {
+      "type": "array",
+      "description": "Virtual tour stops for this farm",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gallery_images": {
+      "type": "array",
+      "description": "Tour/gallery image URLs",
+      "items": {
+        "type": "string"
+      }
+    },
+    "latitude": {
+      "type": "number",
+      "description": "GPS latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "GPS longitude"
+    },
+    "certification": {
+      "type": "string",
+      "enum": [
+        "organic",
+        "gap_certified",
+        "fair_trade",
+        "conventional"
+      ],
+      "description": "Farm certification type"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "description": "Farm status"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

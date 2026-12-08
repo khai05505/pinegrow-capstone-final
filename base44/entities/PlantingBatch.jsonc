@@ -1,0 +1,79 @@
+{
+  "name": "PlantingBatch",
+  "type": "object",
+  "properties": {
+    "farm_id": {
+      "type": "string",
+      "description": "Reference to the farm"
+    },
+    "batch_code": {
+      "type": "string",
+      "description": "Unique batch code"
+    },
+    "variety": {
+      "type": "string",
+      "enum": [
+        "MD2",
+        "Smooth_Cayenne",
+        "Queen",
+        "Red_Spanish",
+        "Sugarloaf"
+      ],
+      "description": "Pineapple variety"
+    },
+    "planting_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of planting"
+    },
+    "expected_harvest_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected harvest date"
+    },
+    "area_hectares": {
+      "type": "number",
+      "description": "Planted area in hectares"
+    },
+    "plant_count": {
+      "type": "number",
+      "description": "Number of plants"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planted",
+        "growing",
+        "flowering",
+        "fruiting",
+        "ready_to_harvest",
+        "harvested",
+        "available_for_sale",
+        "sold"
+      ],
+      "default": "planted"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "price_per_kg": {
+      "type": "number",
+      "description": "Price per kilogram"
+    },
+    "total_weight_kg": {
+      "type": "number",
+      "description": "Total weight in kg after harvest"
+    },
+    "qr_code_data": {
+      "type": "string",
+      "description": "QR code data string"
+    }
+  },
+  "required": [
+    "farm_id",
+    "batch_code",
+    "variety",
+    "planting_date"
+  ]
+}

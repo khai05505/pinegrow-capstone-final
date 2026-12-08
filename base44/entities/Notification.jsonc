@@ -1,0 +1,53 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to user receiving notification"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "shipped",
+        "delivered",
+        "price_alert",
+        "action_required",
+        "system"
+      ],
+      "description": "Notification type"
+    },
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification message"
+    },
+    "purchase_id": {
+      "type": "string",
+      "description": "Reference to Purchase if order-related"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Reference to PlantingBatch if applicable"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification has been read"
+    },
+    "dismissed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification has been dismissed"
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "title",
+    "message"
+  ]
+}

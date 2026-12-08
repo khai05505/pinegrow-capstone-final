@@ -1,0 +1,47 @@
+{
+  "name": "HarvestRecord",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "description": "Reference to planting batch"
+    },
+    "farm_id": {
+      "type": "string",
+      "description": "Reference to farm"
+    },
+    "harvest_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of harvest"
+    },
+    "weight_kg": {
+      "type": "number",
+      "description": "Total weight harvested in kg"
+    },
+    "quality_grade": {
+      "type": "string",
+      "enum": [
+        "premium",
+        "grade_a",
+        "grade_b",
+        "grade_c"
+      ],
+      "description": "Quality grade"
+    },
+    "brix_level": {
+      "type": "number",
+      "description": "Sugar content (Brix level)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Harvest notes"
+    }
+  },
+  "required": [
+    "batch_id",
+    "farm_id",
+    "harvest_date",
+    "weight_kg"
+  ]
+}

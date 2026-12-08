@@ -1,0 +1,31 @@
+{
+  "name": "StockAlert",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to user subscribing to alert"
+    },
+    "variety": {
+      "type": "string",
+      "description": "Pineapple variety to alert on"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Optional minimum price threshold"
+    },
+    "max_price": {
+      "type": "number",
+      "description": "Optional maximum price threshold"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether alert is active"
+    }
+  },
+  "required": [
+    "user_id",
+    "variety"
+  ]
+}

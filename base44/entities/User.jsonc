@@ -1,0 +1,47 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "farmer",
+        "buyer"
+      ],
+      "default": "buyer"
+    },
+    "user_role": {
+      "type": "string",
+      "enum": [
+        "farmer",
+        "buyer"
+      ],
+      "description": "User's chosen role in the app"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company or farm name"
+    },
+    "location": {
+      "type": "string",
+      "description": "User's location"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture URL"
+    },
+    "onboarded": {
+      "type": "boolean",
+      "default": false
+    },
+    "display_name": {
+      "type": "string",
+      "description": "User's preferred display name"
+    }
+  }
+}

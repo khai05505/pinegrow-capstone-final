@@ -1,0 +1,42 @@
+{
+  "name": "ScanHistory",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to the user who scanned"
+    },
+    "batch_code": {
+      "type": "string",
+      "description": "The batch code that was scanned"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Reference to the PlantingBatch"
+    },
+    "farm_name": {
+      "type": "string",
+      "description": "Farm name at time of scan"
+    },
+    "variety": {
+      "type": "string",
+      "description": "Pineapple variety"
+    },
+    "scan_method": {
+      "type": "string",
+      "enum": [
+        "camera",
+        "manual"
+      ],
+      "description": "How the scan was performed"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "Whether the batch was found/verified"
+    }
+  },
+  "required": [
+    "user_id",
+    "batch_code"
+  ]
+}
