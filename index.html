@@ -12,6 +12,30 @@
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    const destroyBase44Badge = () => {
+      const allElements = document.querySelectorAll('*');
+      
+      allElements.forEach(el => {
+
+        const hasBase44Id = el.id && el.id.toLowerCase().includes('base44');
+        const hasBase44Class = el.className && typeof el.className === 'string' && el.className.toLowerCase().includes('base44');
+        const hasBase44Src = el.src && el.src.includes('base44');
+        
+        const hasBase44Text = el.textContent && el.textContent.includes('Edit with Base44');
+
+        if (hasBase44Id || hasBase44Class || hasBase44Src || hasBase44Text) {
+          if (el.tagName !== 'BODY' && el.tagName !== 'HTML') {
+            el.remove();
+          }
+        }
+      });
+    };
+
+    document.addEventListener("DOMContentLoaded", destroyBase44Badge);
+    setInterval(destroyBase44Badge, 500);
+  </script>
 </body>
 
 </html>
